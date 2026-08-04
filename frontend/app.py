@@ -1,6 +1,7 @@
 import streamlit as st
 import requests
 import base64
+from pathlib import Path
 
 API_URL = 'http://127.0.0.1:8000/predict'
 
@@ -33,7 +34,9 @@ def set_bg(image_file):
         unsafe_allow_html=True
     )
 
-set_bg(r"C:\Users\meet.gajera\OneDrive\Desktop\hcdr__\images\background_img1.jpeg")
+BASE_DIR = Path(__file__).resolve().parent
+image_path = BASE_DIR.parent / "images" / "background_img1.jpeg"
+set_bg(str(image_path))
 
 
 # Time Line
