@@ -3,7 +3,7 @@ import requests
 import base64
 from pathlib import Path
 
-API_URL = 'https://credit-risk-api.onrender.com'
+API_URL = 'https://credit-risk-assessment-system-e99m.onrender.com/predict'
 
 
 # Initialize Session State
@@ -396,7 +396,7 @@ if st.session_state.step == 6:
         
         with st.spinner("Predicting..."):
             try:
-                response = requests.post(f"{API_URL}/predict", json=st.session_state.input_data)
+                response = requests.post(API_URL, json=st.session_state.input_data)
 
                 if response.status_code == 200:
                     
