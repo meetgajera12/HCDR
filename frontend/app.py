@@ -396,7 +396,7 @@ if st.session_state.step == 6:
         
         with st.spinner("Predicting..."):
             try:
-                response = requests.post(f"{API_URL}/predict", json=data)
+                response = requests.post(f"{API_URL}/predict", json=st.session_state.input_data)
 
                 if response.status_code == 200:
                     
